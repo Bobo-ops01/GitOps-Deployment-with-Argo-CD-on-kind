@@ -1,5 +1,7 @@
 # GitOps Deployment with Argo CD on kind
 
+![CI](https://github.com/Bobo-ops01/GitOps-Deployment-with-Argo-CD-on-kind/actions/workflows/ci.yaml/badge.svg)
+
 ![Argo CD dashboard](docs/images/argocd-dashboard.png)
 
 Deploy a Flask app to a local kind cluster using Argo CD, where a Git repository is the source of truth and changes to the Helm chart sync to the cluster automatically.

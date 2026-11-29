@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+
+      - name: Lint Helm chart
+        run: helm lint charts/flask-app
+
+      - name: Render chart templates
+        run: helm template flask-app charts/flask-app > /dev/null
+
+      - name: Build image
+        run: docker build -t flask-app:ci ./app
